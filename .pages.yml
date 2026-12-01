@@ -78,6 +78,7 @@ content:
     label: Textes
     type: collection
     path: src/content/articles
+    filename: "{title}.md"
     fields:
       - name: kind
         label: Type
