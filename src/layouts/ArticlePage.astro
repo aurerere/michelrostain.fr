@@ -1,0 +1,36 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import BreadCrumb from "../components/BreadCrumb.astro";
+import ContentWrapper from "../components/ContentWrapper.astro";
+import Layout from "./Layout.astro";
+
+interface Props {
+  entry: CollectionEntry<"articles">;
+}
+
+const { entry } = Astro.props;
+
+const { Content } = await render(entry);
+---
+
+<Layout>
+  <ContentWrapper>
+    <BreadCrumb
+      current={entry.data.title}
+      previous={[
+        { url: "/articles", label: "Articles" },
+        entry.data.kind === "lyrical_and_musical_theater"
+          ? { url: "/articles/theatre-musical", label: "Théatre musical" }
+          : { url: "/articles/divers", label: "Divers" },
+      ]}
+    />
+    <h1 transition:name={`article-title-${entry.id}`}>{entry.data.title}</h1>
+    <p class="muted" transition:name={`article-meta-${entry.id}`}>
+      {entry.data.authors.join(", ")} · {entry.data.publish_at.getFullYear()}
+    </p>
+    <hr />
+    <div id="md">
+      <Content />
+    </div>
+  </ContentWrapper>
+</Layout>

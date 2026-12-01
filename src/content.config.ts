@@ -26,4 +26,18 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { pages, books };
+const articles = defineCollection({
+  loader: glob({
+    pattern: "**/[^_]*.{md,mdx}",
+    base: "./src/content/articles",
+  }),
+  schema: z.object({
+    kind: z.enum(["lyrical_and_musical_theater", "misc"]),
+    title: z.string(),
+    authors: z.array(z.string()),
+    publish_at: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { pages, books, articles };

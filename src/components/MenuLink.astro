@@ -6,9 +6,10 @@ interface Props {
 const { to, label } = Astro.props;
 
 const url = Astro.url.pathname;
+const is404 = Astro.response.status === 404;
 ---
 
-<a href={to} aria-current={url.startsWith(to) ? "page" : undefined}>
+<a href={to} aria-current={url.startsWith(to) && !is404 ? "page" : undefined}>
   {label}
 </a>
 

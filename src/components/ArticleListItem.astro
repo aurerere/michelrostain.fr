@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from "astro:content";
+interface Props {
+  entry: CollectionEntry<"articles">;
+}
+
+const { entry } = Astro.props;
+---
+
+<a
+  href={`/articles/${entry.data.kind === "misc" ? "divers" : "theatre-musical"}/${entry.id}`}
+  transition:name={`article-card-${entry.id}`}
+>
+  <div class="item">
+    <h4 class="no-margin" transition:name={`article-title-${entry.id}`}>
+      {entry.data.title}
+    </h4>
+    <p class="no-margin muted" transition:name={`article-meta-${entry.id}`}>
+      {entry.data.authors.join(", ")} · {entry.data.publish_at.getFullYear()}
+    </p>
+  </div>
+</a>
+<hr />
+
+<style>
+  a {
+    text-decoration: none;
+  }
+
+  a h4 {
+    color: var(--text-color);
+    text-decoration: underline;
+    text-underline-position: under;
+    text-decoration-color: var(--accent-color);
+    transition: all 200ms ease-in-out;
+  }
+
+  a:hover h4 {
+    text-decoration-thickness: 2px;
+  }
+
+  hr {
+    margin-top: var(--s12);
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s8);
+  }
+</style>

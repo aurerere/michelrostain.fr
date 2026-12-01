@@ -4,6 +4,8 @@ import ContentWrapper from "../components/ContentWrapper.astro";
 import Layout from "../layouts/Layout.astro";
 import { getCollection, getEntry, render } from "astro:content";
 import BookListItem from "../components/BookListItem.astro";
+import ListPreview from "../components/ListPreview.astro";
+import ArticleListItem from "../components/ArticleListItem.astro";
 
 const bio = await getEntry({
   collection: "pages",
@@ -20,43 +22,51 @@ const essays = books
   .filter((book) => book.data.kind === "essay")
   .sort((a, b) => a.data.publish_at.getTime() - b.data.publish_at.getTime());
 
+const articles = (await getCollection("articles")).slice(0, 5);
+
 const { Content: Bio } = await render(bio);
 ---
 
 <Layout>
   <ContentWrapper>
-    <div class="about">
+    <div class="about" id="md">
       <Bio />
     </div>
     <hr />
-    <div class="novels-header">
-      <h2 class="no-margin">Romans</h2>
-      <a href="/romans" class="more">
-        Tout les romans <Icon name="arrow-right" />
-      </a>
-    </div>
-    <div class="list">
+    <ListPreview
+      label="Romans"
+      more={{
+        url: "/romans",
+        label: "Plus",
+      }}
+    />
+    <div class="list-horizontal">
       {novels.map((entry) => (
         <BookListItem entry={entry} />
       ))}
     </div>
     <hr />
-    <div class="novels-header">
-      <h2 class="no-margin">Essais</h2>
-      <a href="/essais" class="more">
-        Tout les essais <Icon name="arrow-right" />
-      </a>
-    </div>
-    <div class="list">
+    <ListPreview label="Essais" />
+    <div class="list-horizontal">
       {essays.map((entry) => (
         <BookListItem entry={entry} />
+      ))}
+    </div>
+    <hr />
+    <ListPreview
+      label="Articles"
+      more={{ url: "/articles", label: "Tout les articles" }}
+    />
+    <div class="list-vertical">
+      {articles.map((article) => (
+        <ArticleListItem entry={article} />
       ))}
     </div>
   </ContentWrapper>
 </Layout>
 
 <style>
-  .list {
+  .list-horizontal {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     width: 100%;
@@ -64,13 +74,7 @@ const { Content: Bio } = await render(bio);
     margin-bottom: var(--s24);
   }
 
-  .all {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .novels-header {
+  .header {
     display: flex;
     align-items: center;
     gap: var(--s16);
@@ -88,19 +92,19 @@ const { Content: Bio } = await render(bio);
   }
 
   @media (max-width: 810px) {
-    .list {
+    .list-horizontal {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
   @media (max-width: 620px) {
-    .list {
+    .list-horizontal {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 430px) {
-    .list {
+    .list-horizontal {
       grid-template-columns: 1fr;
     }
   }

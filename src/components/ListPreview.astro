@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-icon/components";
+interface Props {
+  label: string;
+  more?: {
+    label: string;
+    url: string;
+  };
+}
+
+const { more, label } = Astro.props;
+---
+
+<div class="header">
+  <h2 class="no-margin">{label}</h2>
+  {more && (
+    <a href={more.url} class="more">
+      {more.label} <Icon name="arrow-right" />
+    </a>
+  )}
+</div>
+
+<style>
+  .header {
+    display: flex;
+    align-items: center;
+    gap: var(--s16);
+    margin-bottom: 1rem;
+  }
+
+  .more {
+    display: flex;
+    align-items: center;
+    gap: var(--s4);
+  }
+</style>

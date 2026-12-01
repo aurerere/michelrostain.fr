@@ -1,0 +1,25 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ContentWrapper from "../../../components/ContentWrapper.astro";
+import BreadCrumb from "../../../components/BreadCrumb.astro";
+import ArticleListItem from "../../../components/ArticleListItem.astro";
+import { getCollection } from "astro:content";
+
+const articles = (await getCollection("articles")).filter(
+  (article) => article.data.kind === "lyrical_and_musical_theater",
+);
+---
+
+<Layout>
+  <ContentWrapper>
+    <BreadCrumb
+      current="Théatre musical"
+      previous={[{ label: "Articles", url: "/articles" }]}
+    />
+    <div>
+      {articles.map((article) => (
+        <ArticleListItem entry={article} />
+      ))}
+    </div>
+  </ContentWrapper>
+</Layout>
