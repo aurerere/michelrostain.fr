@@ -10,7 +10,8 @@ publisher: Calmann Levy
 isbn: "9782702161777"
 link: https://www.calmann-levy.fr/livre/le-vieux-9782702161777/
 ---
-*« Ma Reine, mon aimée, Ce roman, c’est d’abord une déclaration d’amour. »*
+Comment dire l’indicible de la mort sans pathos ?J’espère être parvenu à le faire dans ce livre en traitantla vieillesse comme une expérience de vie, et ceci jusqu’au bout, jusqu’à à l’heure du suicide assisté.
 
-« Au début, quand j’ai entrepris ce livre, c’était avec l’idée d’écrire une fiction autour de cette *Flûte enchantée* de Mozart à laquelle je dois le bonheur de t’avoir connue lorsque tu y chantais le rôle de la Reine de la Nuit. Mais à côté de la metteuse en scène et des chanteurs en répétition ont surgi sous ma plume d’autres personnages que je n’attendais vraiment pas – un vieux et ses angoisses du grand âge  ; un jeune assistant à la mise en scène au bord du suicide  ; une étrange concierge de Théâtre tantôt conteuse tantôt sorcière. Moi qui voulais te célébrer en la lumineuse compagnie de Mozart et de son opéra, je me retrouvais avec leurs questions devant la fin de vie et le droit à mourir dans la dignité  ! L’horizon du roman s’assombrissait  ! Heureusement, ce vieux d’encre et de papier m’a surpris à nouveau quand il s’est mis à ne plus vouloir envisager les années qu’il lui restait à vivre autrement que comme des moments de joie. Improbable avenir, mais bel effort  !  
-Sans doute fallait-il que l’écriture de mon roman passe par toutes ces étapes pour que, moi aussi, je puisse mieux que jamais te dire mon amour. »
+Ce Vieux s’applique à savourer tout ce qui passe à portée de son regard et de ses oreilles : un reflet de soleil, trois pages suffocantes d’un roman, un choral de Bach, le chant d’un rossignol. Et l’amour avec son aimée - 40 ans de vie et de passions communes aident leur grand âge. C’est ça, ici, le bonheur d’être vieux ensemble.
+
+J’ai été très touché quand j’ai lu dans « Femme actuelle » une critique qui disait de ce roman que c’était « un conte métaphysique, drôle et grave. »
