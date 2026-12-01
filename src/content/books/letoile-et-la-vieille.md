@@ -18,6 +18,4 @@ Quand une étoile se dégrade, elle émet dans le désordre, avec par moments de
 
 En s’interrogeant sur le déclin d’une ancienne gloire, Michel Rostain signe un magnifique roman d’apprentissage de la vieillesse.
 
-Traduction en russe -*Eksmo - 2015*  
-
-![Capture d’écran 2026-12-01 à 15.38.48.png](/media/Capture%20d%E2%80%99e%CC%81cran%202026-12-01%20a%CC%80%2015.38.48.png)
+Traduction en russe -*Eksmo - 2015*
