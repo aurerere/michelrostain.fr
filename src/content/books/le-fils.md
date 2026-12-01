@@ -14,6 +14,8 @@ files:
     file: /media/traductions-le-fils.pdf
   - label: Extraits de presse
     file: /media/presse-le-fils.pdf
+  - label: "\"A fiction\" (interview en anglais)"
+    file: /media/a-fiction.pdf
 ---
 **«  Le onzième jour après ma mort, Papa est allé porter ma couette à la teinturerie. Il renifle mon odeur, il tente de sniffer encore quelque chose de moi. En fait, ça pue : je n’avais jamais fait nettoyer cette couette. Il pleure le nez dans le coton. Il profite. »**
 
