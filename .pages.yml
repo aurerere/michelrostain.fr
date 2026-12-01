@@ -66,6 +66,17 @@ content:
           - name: body
             label: Contenu
             type: rich-text
+          - name: files
+            label: Fichiers
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: file
+                label: Fichier
+                type: file
       - name: novels
         label: Introduction aux romans
         type: file
