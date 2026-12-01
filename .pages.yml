@@ -107,3 +107,14 @@ content:
         label: Tags
         list: true
         type: string
+  - name: composers
+    label: Compositeurs
+    type: collection
+    path: src/content/composers
+    fields:
+      - name: name
+        label: Nom
+        type: string
+      - name: body
+        label: Contenu
+        type: rich-text
