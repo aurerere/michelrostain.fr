@@ -1,5 +1,6 @@
 ---
-import MenuLink from "../components/MenuLink.astro";
+import { Icon } from "astro-icon/components";
+import Menu from "./Menu.astro";
 ---
 
 <header>
@@ -10,25 +11,19 @@ import MenuLink from "../components/MenuLink.astro";
   </div>
   <div class="left">
     <menu class="desktop">
-      <li>
-        <MenuLink label="Romans" to="/romans" />
-      </li>
-      <li>
-        <MenuLink label="Essais" to="/essais" />
-      </li>
-      <li>
-        <MenuLink label="Théatre musical" to="/theatre-musical" />
-      </li>
-      <li>
-        <MenuLink label="Articles divers" to="/articles" />
-      </li>
-      <li>
-        <MenuLink label="Mises en scènes" to="/compositeurs" />
-      </li>
-      <li>
-        <MenuLink label="Biographie" to="/biographie" />
-      </li>
+      <Menu />
     </menu>
+    <div class="mobile">
+      <button id="mobile-open" class="menu-control-btn">
+        <Icon name="burger" />
+      </button>
+      <button id="mobile-close" class="menu-control-btn">
+        <Icon name="x-close" />
+      </button>
+      <menu id="mobile-menu">
+        <Menu />
+      </menu>
+    </div>
   </div>
 </header>
 
@@ -41,14 +36,26 @@ import MenuLink from "../components/MenuLink.astro";
     controller = new AbortController();
 
     const header = document.querySelector("header");
+    const mobileMenu = document.querySelector(".mobile");
+
     if (!header) return;
 
     let prevScrollY = window.scrollY;
     let visible = false;
 
+    document.getElementById("mobile-open")?.addEventListener("click", () => {
+      mobileMenu?.classList.add("opened");
+    });
+
+    document.getElementById("mobile-close")?.addEventListener("click", () => {
+      mobileMenu?.classList.remove("opened");
+    });
+
     window.addEventListener(
       "scroll",
       () => {
+        mobileMenu?.classList.remove("opened");
+
         const scrollY = Math.max(0, window.scrollY);
         const delta = scrollY - prevScrollY;
 
@@ -108,56 +115,64 @@ import MenuLink from "../components/MenuLink.astro";
     margin: 0;
   }
 
-  li {
-    margin: 0;
-  }
-
   h1 {
     text-wrap: nowrap;
   }
 
-  .category-summary {
+  .mobile {
+    display: none;
+  }
+
+  .menu-control-btn {
     display: flex;
+    border: none;
+    background: none;
+    font-size: var(--s32);
+    justify-content: center;
     align-items: center;
-    gap: var(--s4);
-    font-weight: 600;
     cursor: pointer;
   }
 
-  .category {
-    position: relative;
-  }
-
-  .category-content {
-    position: absolute;
-    padding: var(--s12);
-    background: var(--bg);
-    border: 1px solid var(--text-color);
-    right: 0;
-    top: calc(100% + var(--s8));
+  #mobile-menu {
+    position: fixed;
     flex-direction: column;
-    gap: var(--s8);
-    width: fit-content;
-    display: none;
+    padding: calc(var(--header-height)) var(--s24) var(--s24) var(--s24);
+    background: var(--bg);
+    z-index: -1;
+    left: 0;
+    width: 100vw;
+    border-bottom: 1px solid var(--text-color);
 
-    a {
-      text-wrap: nowrap;
-      text-align: right;
-    }
+    transition: all 250ms ease-in-out;
+    top: -50%;
+    opacity: 0;
   }
 
-  .category:has(a[aria-current="page"]) {
-    .category-summary {
-      text-decoration-color: var(--accent-color) !important;
-      text-decoration: underline;
-      text-decoration-style: wavy;
-      text-underline-position: under;
+  #mobile-close {
+    display: none;
+  }
+
+  .mobile.opened {
+    #mobile-menu {
+      top: 0;
+      opacity: 1;
+    }
+
+    #mobile-open {
+      display: none;
+    }
+
+    #mobile-close {
+      display: flex;
     }
   }
 
   @media (max-width: 1030px) {
     .desktop {
       display: none;
+    }
+    .mobile {
+      display: block;
     }
   }
 </style>

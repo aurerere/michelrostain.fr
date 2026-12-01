@@ -34,8 +34,7 @@
 
   scrollbar-gutter: stable;
   interpolate-size: allow-keywords;
-  font-family: Poppins,
-  sans-serif;
+  font-family: var(--font-default), sans-serif;
   font-size: 16px;
   background-color: #fff;
   font-synthesis: none;
@@ -66,7 +65,6 @@ body {
   width: 100%;
   min-height: 100%;
   color: var(--text-color);
-
 }
 
 section {
@@ -164,7 +162,7 @@ span.big {
   font-family: Gloock, serif;
   float: left;
   font-size: 8rem;
-  line-height: 0.9;
+  line-height: .82;
   margin-right: .2rem;
 }
 
