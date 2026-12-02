@@ -135,7 +135,7 @@ content:
     label: Mises en scène
     type: collection
     path: src/content/stagings
-    filename: "{title}.md"
+    filename: "{name}.md"
     fields:
       - name: name
         label: Nom
