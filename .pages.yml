@@ -145,6 +145,7 @@ content:
         type: reference
         options:
           collection: composers
+          label: "{name}"
       - name: creation_date
         label: Date de création
         type: date
