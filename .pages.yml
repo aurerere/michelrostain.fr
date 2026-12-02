@@ -123,6 +123,7 @@ content:
     label: Compositeurs
     type: collection
     path: src/content/composers
+    filename: "{title}.md"
     fields:
       - name: name
         label: Nom
