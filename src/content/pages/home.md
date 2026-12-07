@@ -24,4 +24,4 @@ Plût au ciel qu’il y ait dans le fatras des textes ici rassemblés, des bribe
 J’ai complété ces archives avec ma [biographie](/biographies) - comme, en fouillant dans mes ordinateurs et disque durs, j’ai trouvé plusieurs versions de cette bio, je me suis  amusé à en publier plusieurs versions comme pour rappeler qu’aucune bio n'est exacte, pas même celle qui sera forcément close après ma mort😏. Aurélien Dumay aura été un précieux soutien, efficace et généreux, pour m'aider à mettre en forme tout ça. Merci à lui !
 
 Michel Rostain  
-Août 2025
+Décembre 2026
