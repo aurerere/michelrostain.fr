@@ -2,6 +2,32 @@ media:
   input: public/media
   output: /media
 
+components:
+  resource:
+    type: block
+    blockKey: kind
+    blocks:
+      - name: external
+        label: Lien externe
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+
+      - name: document
+        label: Document
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: file
+            type: file
+            required: true
+      
+
 content:
 
   - name: home
@@ -68,6 +94,10 @@ content:
           - name: body
             label: Contenu
             type: rich-text
+          - name: resources
+            label: Ressources
+            component: resource
+            list: true
           - name: files
             label: Fichiers
             type: object
