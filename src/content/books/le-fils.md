@@ -9,13 +9,16 @@ publish_at: 2011-01-12
 publisher: Calmann Levy
 isbn: "9782702193419"
 link: https://www.calmann-levy.fr/livre/le-fils-9782702193419/
-files:
+resources:
   - label: Traductions
     file: /media/traductions-le-fils.pdf
+    kind: document
   - label: Extraits de presse
     file: /media/presse-le-fils.pdf
+    kind: document
   - label: "\"A fiction\" (interview en anglais)"
     file: /media/a-fiction.pdf
+    kind: document
 ---
 **«  Le onzième jour après ma mort, Papa est allé porter ma couette à la teinturerie. Il renifle mon odeur, il tente de sniffer encore quelque chose de moi. En fait, ça pue : je n’avais jamais fait nettoyer cette couette. Il pleure le nez dans le coton. Il profite. »**
 
