@@ -85,40 +85,56 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-  - name: articles
-    label: Textes
-    type: collection
-    path: src/content/articles
-    filename: "{title}.md"
-    fields:
-      - name: kind
-        label: Type
-        type: select
-        options:
-          values:
-            - name: lyrical_and_musical_theater
-              label: Théatre lyrique & musical
-            - name: misc
-              label: Divers
-      - name: title
-        label: Titre
-        type: string
-      - name: authors
-        label: Auteur(s)
-        list: true
-        type: string
-      - name: publish_at
-        label: Date de publication
-        type: date
-        options:
-          time: false
-      - name: body
-        label: Contenu
-        type: rich-text
+  - name: articles-group
+    label: Articles
+    type: group
+    items:
       - name: tags
         label: Tags
-        list: true
-        type: string
+        type: collection
+        path: src/content/tags
+        filename: "{name}.md"
+        fields:
+          - name: name
+            label: Nom
+            type: string
+      - name: articles
+        label: Textes
+        type: collection
+        path: src/content/articles
+        filename: "{title}.md"
+        fields:
+          - name: kind
+            label: Type
+            type: select
+            options:
+              values:
+                - name: lyrical_and_musical_theater
+                  label: Théatre lyrique & musical
+                - name: misc
+                  label: Divers
+          - name: title
+            label: Titre
+            type: string
+          - name: authors
+            label: Auteur(s)
+            list: true
+            type: string
+          - name: publish_at
+            label: Date de publication
+            type: date
+            options:
+              time: false
+          - name: body
+            label: Contenu
+            type: rich-text
+          - name: tags
+            label: Tags
+            list: true
+            type: reference
+            options:
+              collection: tags
+              label: "{name}"
   - name: composers
     label: Compositeurs
     type: collection
