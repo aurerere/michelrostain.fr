@@ -38,9 +38,11 @@ content:
       - name: title
         label: Titre
         type: string
+        required: true
       - name: body
         label: Contenu
         type: rich-text
+        required: true
 
   - name: books
     label: Livres
@@ -55,6 +57,7 @@ content:
           - name: kind
             label: Type
             type: select
+            required: true
             options:
               values:
                 - name: novel
@@ -64,9 +67,11 @@ content:
           - name: title
             label: Titre
             type: string
+            required: true
           - name: covers
             label: Couvertures
             type: image
+            required: true
             options:
               multiple:
                 max: 2
@@ -80,6 +85,7 @@ content:
           - name: publish_at
             label: Date de publication
             type: date
+            required: true
             options:
               time: false
           - name: publisher
@@ -98,17 +104,6 @@ content:
             label: Ressources
             component: resource
             list: true
-          - name: files
-            label: Fichiers
-            type: object
-            list: true
-            fields:
-              - name: label
-                label: Label
-                type: string
-              - name: file
-                label: Fichier
-                type: file
       - name: novels
         label: Introduction aux romans
         type: file
@@ -170,7 +165,7 @@ content:
               label: "{fields.name}"
 
   - name: stagings-group
-    label: Mises en scènes
+    label: Mises en scène
     type: group
     items:
       - name: composers
