@@ -3,6 +3,7 @@ media:
   output: /media
 
 components:
+
   resource:
     type: block
     blockKey: kind
@@ -16,7 +17,6 @@ components:
           - name: url
             type: string
             required: true
-
       - name: document
         label: Document
         fields:
@@ -26,7 +26,48 @@ components:
           - name: file
             type: file
             required: true
-      
+  book:
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: covers
+        label: Couvertures
+        type: image
+        options:
+          multiple:
+            max: 2
+          unique: true
+          extensions: [jpg, png, webp]
+          rename: true
+      - name: authors
+        label: Auteur(s)
+        list: true
+        type: string
+        required: true
+      - name: publish_at
+        label: Date de publication
+        type: date
+        required: true
+        options:
+          time: false
+      - name: publisher
+        label: Éditeur
+        type: string
+      - name: isbn
+        label: ISBN
+        type: string
+      - name: link
+        label: "Lien vers la référence chez l'éditeur"
+        type: string
+      - name: body
+        label: Contenu
+        type: rich-text
+      - name: resources
+        label: Ressources
+        component: resource
+        list: true    
 
 content:
 
@@ -48,63 +89,7 @@ content:
     label: Livres
     type: group
     items:
-      - name: published_book
-        label: Livres publiés
-        type: collection
-        path: src/content/books
-        filename: "{title}.md"
-        fields:
-          - name: kind
-            label: Type
-            type: select
-            required: true
-            options:
-              values:
-                - name: novel
-                  label: Roman
-                - name: essay
-                  label: Essai
-          - name: title
-            label: Titre
-            type: string
-            required: true
-          - name: covers
-            label: Couvertures
-            type: image
-            required: true
-            options:
-              multiple:
-                max: 2
-              unique: true
-              extensions: [jpg, png, webp]
-              rename: true
-          - name: authors
-            label: Auteur(s)
-            list: true
-            type: string
-          - name: publish_at
-            label: Date de publication
-            type: date
-            required: true
-            options:
-              time: false
-          - name: publisher
-            label: Éditeur
-            type: string
-          - name: isbn
-            label: ISBN
-            type: string
-          - name: link
-            label: "Lien vers la référence chez l'éditeur"
-            type: string
-          - name: body
-            label: Contenu
-            type: rich-text
-          - name: resources
-            label: Ressources
-            component: resource
-            list: true
-      - name: novels
+      - name: novels-intro
         label: Introduction aux romans
         type: file
         path: src/content/pages/novels.md
@@ -112,6 +97,22 @@ content:
           - name: body
             label: Contenu
             type: rich-text
+      - name: novels
+        label: Romans
+        type: collection
+        path: src/content/novels
+        filename: "{title.md}"
+        fields:
+          - name: book
+            component: book
+      - name: essays
+        label: Essai
+        type: collection
+        path: src/content/essays
+        filename: "{title.md}"
+        fields:
+          - name: book
+            component: book
 
   - name: articles-group
     label: Articles
