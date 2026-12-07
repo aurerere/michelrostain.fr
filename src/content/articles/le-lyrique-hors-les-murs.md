@@ -5,9 +5,6 @@ authors:
   - Michel Rostain
   - Marie-Noël Rio
 publish_at: 1985-12-01
-tags:
-  - test
-  - yes
 ---
 Non ! Le Lyrique ne se situe pas tout entier dans ces palais rouge et or dont s'est doté le XIXe siècle. Il y en a ailleurs, parfois en des lieux invraisemblables des banlieues, des greniers, et jusqu'à une péniche ! Évidemment, pas besoin d'y aller en smoking ou en robe du soir. Finis les loges et les velours. Finies les soirées brillantes et mondaines, ruisselantes d'argent dans la salle et sur la scène. 
 
