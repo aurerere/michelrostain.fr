@@ -55,6 +55,7 @@ components:
       - name: publisher
         label: Éditeur
         type: string
+        required: true
       - name: isbn
         label: ISBN
         type: string
