@@ -96,7 +96,7 @@ content:
         label: Tags
         type: collection
         path: src/content/tags
-        filename: "{name}.md"
+        filename: "{fields.name}.md"
         fields:
           - name: name
             label: Nom
@@ -137,7 +137,7 @@ content:
             type: reference
             options:
               collection: tags
-              label: "{name} yes"
+              label: "{fields.name}"
 
   - name: stagings-group
     label: Mises en scènes
@@ -169,7 +169,7 @@ content:
             type: reference
             options:
               collection: composers
-              label: "{name} yes"
+              label: "{fields.name}"
           - name: creation_date
             label: Date de création
             type: date
