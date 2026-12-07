@@ -3,6 +3,7 @@ media:
   output: /media
 
 content:
+
   - name: home
     label: Accueil
     type: file
@@ -14,6 +15,7 @@ content:
       - name: body
         label: Contenu
         type: rich-text
+
   - name: books
     label: Livres
     type: group
@@ -85,6 +87,7 @@ content:
           - name: body
             label: Contenu
             type: rich-text
+
   - name: articles-group
     label: Articles
     type: group
@@ -134,7 +137,8 @@ content:
             type: reference
             options:
               collection: tags
-              label: "{name}"
+              label: "{name} yes"
+
   - name: stagings-group
     label: Mises en scènes
     type: group
@@ -165,7 +169,7 @@ content:
             type: reference
             options:
               collection: composers
-              label: "{name}"
+              label: "{name} yes"
           - name: creation_date
             label: Date de création
             type: date
