@@ -135,49 +135,53 @@ content:
             options:
               collection: tags
               label: "{name}"
-  - name: composers
-    label: Compositeurs
-    type: collection
-    path: src/content/composers
-    filename: "{title}.md"
-    fields:
-      - name: name
-        label: Nom
-        type: string
-      - name: body
-        label: Contenu
-        type: rich-text
-  - name: stagings
-    label: Mises en scène
-    type: collection
-    path: src/content/stagings
-    filename: "{name}.md"
-    fields:
-      - name: name
-        label: Nom
-        type: string
-      - name: composer
-        label: Compositeur
-        type: reference
-        options:
-          collection: composers
-          label: "{name}"
-      - name: creation_date
-        label: Date de création
-        type: date
-        options:
-          time: false
-      - name: body
-        label: Contenu
-        type: rich-text
-      - name: files
-        label: Ressources
-        type: object
-        list: true
+  - name: stagings-group
+    label: Mises en scènes
+    type: group
+    items:
+      - name: composers
+        label: Compositeurs
+        type: collection
+        path: src/content/composers
+        filename: "{title}.md"
         fields:
-          - name: label
-            label: Label
+          - name: name
+            label: Nom
             type: string
-          - name: file
-            label: Fichier
-            type: file
+          - name: body
+            label: Contenu
+            type: rich-text
+      - name: stagings
+        label: Mises en scène
+        type: collection
+        path: src/content/stagings
+        filename: "{name}.md"
+        fields:
+          - name: name
+            label: Nom
+            type: string
+          - name: composer
+            label: Compositeur
+            type: reference
+            options:
+              collection: composers
+              label: "{name}"
+          - name: creation_date
+            label: Date de création
+            type: date
+            options:
+              time: false
+          - name: body
+            label: Contenu
+            type: rich-text
+          - name: files
+            label: Ressources
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: file
+                label: Fichier
+                type: file
