@@ -3,55 +3,82 @@ media:
   output: /media
 
 components:
-
   resource:
     type: block
-    blockKey: kind
+    blockKey: type
     blocks:
-      - name: external
+      - name: lien
         label: Lien externe
         fields:
           - name: label
+            label: Label
             type: string
             required: true
           - name: url
+            label: URL
             type: string
             required: true
       - name: document
         label: Document
         fields:
           - name: label
+            label: Label
             type: string
             required: true
           - name: file
+            label: Fichier
             type: file
             required: true
-  book:
+
+  editorial-details:
     fields:
       - name: title
         label: Titre
         type: string
         required: true
-      - name: covers
-        label: Couvertures
-        type: image
-        options:
-          multiple:
-            max: 2
-          unique: true
-          extensions: [jpg, png, webp]
-          rename: true
       - name: authors
         label: Auteur(s)
         list: true
         type: string
         required: true
-      - name: publish_at
+      - name: publish_date
         label: Date de publication
         type: date
         required: true
         options:
           time: false
+      - name: body
+        label: Contenu
+        type: rich-text
+      - name: resources
+        label: Ressources
+        component: resource
+        list: true
+
+  credit:
+    fields:
+      - name: role
+        label: Rôle
+        type: string
+        required: true
+      - name: name
+        label: Nom
+        type: string
+        required: true
+
+  book:
+    fields:
+      - name: editorial_details
+        label: Information éditoriales
+        component: editorial-details
+      - name: cover
+        label: Couverture
+        type: image
+        required: true
+        options:
+          unique: true
+          extensions: [jpg, png, webp]
+          rename: true
       - name: publisher
         label: Éditeur
         type: string
@@ -59,27 +86,19 @@ components:
       - name: isbn
         label: ISBN
         type: string
-      - name: link
+      - name: link_to_book
         label: "Lien vers la référence chez l'éditeur"
         type: string
       - name: featured
         label: "Montrer sur la page d'accueil"
         type: boolean
         default: false
-      - name: body
-        label: Contenu
-        type: rich-text
-      - name: resources
-        label: Ressources
-        component: resource
-        list: true    
 
 content:
-
-  - name: home
+  - name: accueil
     label: Accueil
     type: file
-    path: src/content/pages/home.md
+    path: src/content/pages/accueil.md
     fields:
       - name: title
         label: Titre
@@ -90,87 +109,116 @@ content:
         type: rich-text
         required: true
 
-  - name: books
-    label: Livres
+  - name: romans-group
+    label: Romans
     type: group
     items:
-      - name: novels-intro
+      - name: intro-aux-romans
         label: Introduction aux romans
         type: file
-        path: src/content/pages/novels.md
+        path: src/content/pages/intro-aux-romans.md
         fields:
           - name: body
             label: Contenu
             type: rich-text
-      - name: novels
+      - name: romans
         label: Romans
         type: collection
-        path: src/content/novels
-        filename: "{title.md}"
+        path: src/content/romans
+        filename: "{fields.roman.editorial_details.title}.md"
         fields:
-          - name: book
+          - name: roman
+            label: Roman
             component: book
-      - name: essays
+
+  - name: theatre
+    label: Pièces de théatre
+    type: collection
+    path: src/content/theatre
+    filename: "{fields.editorial_details.title}.md"
+    fields:
+      - name: editorial_details
+        label: Informations éditoriales
+        component: editorial-details
+      - name: credits
+        label: Crédits
+        component: credit
+        list: true
+
+  - name: essais
+    label: Essais
+    type: collection
+    path: src/content/essais
+    filename: "{fields.essai.editorial_details.title}.md"
+    fields:
+      - name: essai
         label: Essai
-        type: collection
-        path: src/content/essays
-        filename: "{title.md}"
-        fields:
-          - name: book
-            component: book
+        component: book
 
   - name: articles-group
     label: Articles
     type: group
     items:
-      - name: tags
-        label: Tags
+      - name: tags-theatre-musical
+        label: Tags (Théatre musical)
         type: collection
-        path: src/content/tags
-        filename: "{name}.md"
+        path: src/content/articles/theatre-musical/tags
+        filename: "{fields.label}.md"
         fields:
-          - name: name
-            label: Nom
+          - name: label
+            label: Label
             type: string
-      - name: articles
-        label: Textes
+          - name: description
+            label: Description
+            type: string
+      - name: articles-theatre-musical
+        label: Articles (Théatre musical)
         type: collection
-        path: src/content/articles
-        filename: "{title}.md"
+        path: src/content/articles/theatre-musical/articles
+        filename: "{fields.editorial_details.title}.md"
         fields:
-          - name: kind
-            label: Type
-            type: select
-            options:
-              values:
-                - name: lyrical_and_musical_theater
-                  label: Théatre lyrique & musical
-                - name: misc
-                  label: Divers
-          - name: title
-            label: Titre
-            type: string
-          - name: authors
-            label: Auteur(s)
-            list: true
-            type: string
-          - name: publish_at
-            label: Date de publication
-            type: date
-            options:
-              time: false
-          - name: body
-            label: Contenu
-            type: rich-text
+          - name: editorial_details
+            label: Informations éditoriales
+            component: editorial-details
           - name: tags
             label: Tags
             list: true
             type: reference
             options:
-              collection: tags
-              label: "{fields.name}"
+              collection: tags-theatre-musical
+              label: "{fields.label}"
 
-  - name: stagings-group
+      
+      - name: tags-divers
+        label: Tags (Divers)
+        type: collection
+        path: src/content/articles/divers/tags
+        filename: "{fields.label}.md"
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: description
+            label: Description
+            type: string
+      - name: articles-divers
+        label: Articles (Divers)
+        type: collection
+        path: src/content/articles/divers/articles
+        filename: "{fields.editorial_details.title}.md"
+        fields:
+          - name: editorial_details
+            label: Informations éditoriales
+            component: editorial-details
+          - name: tags
+            label: Tags
+            list: true
+            type: reference
+            options:
+              collection: tags-divers
+              label: "{fields.label}"
+
+  - name: mises-en-scene-group
     label: Mises en scène
     type: group
     items:
@@ -178,7 +226,7 @@ content:
         label: Compositeurs
         type: collection
         path: src/content/composers
-        filename: "{title}.md"
+        filename: "{fields.name}.md"
         fields:
           - name: name
             label: Nom
@@ -186,12 +234,15 @@ content:
           - name: body
             label: Contenu
             type: rich-text
-      - name: stagings
+      - name: mises-en-scene
         label: Mises en scène
         type: collection
-        path: src/content/stagings
-        filename: "{name}.md"
+        path: src/content/mises-en-scene
+        filename: "{fields.editorial_details.title}.md"
         fields:
+          - name: informations-editoriales
+            label: Informations éditoriales
+            component: editorial-details
           - name: name
             label: Nom
             type: string
@@ -201,22 +252,3 @@ content:
             options:
               collection: composers
               label: "{fields.name}"
-          - name: creation_date
-            label: Date de création
-            type: date
-            options:
-              time: false
-          - name: body
-            label: Contenu
-            type: rich-text
-          - name: files
-            label: Ressources
-            type: object
-            list: true
-            fields:
-              - name: label
-                label: Label
-                type: string
-              - name: file
-                label: Fichier
-                type: file
