@@ -7,7 +7,7 @@ components:
     type: block
     blockKey: type
     blocks:
-      - name: lien
+      - name: link
         label: Lien externe
         fields:
           - name: label
@@ -66,8 +66,9 @@ components:
   book:
     fields:
       - name: editorial_details
-        label: Information éditoriales
+        label: Informations éditoriales
         component: editorial-details
+        required: true
       - name: cover
         label: Couverture
         type: image
@@ -121,41 +122,26 @@ content:
         label: Romans
         type: collection
         path: src/content/romans
-        filename: "{fields.roman.editorial_details.title}.md"
+        filename: "{fields.book.editorial_details.title}.md"
         fields:
           - name: book
             label: Roman
             component: book
+            required: true
           - name: body
             label: Contenu
             type: rich-text
-
-  - name: theatre
-    label: Pièces de théatre
-    type: collection
-    path: src/content/theatre
-    filename: "{fields.editorial_details.title}.md"
-    fields:
-      - name: editorial_details
-        label: Informations éditoriales
-        component: editorial-details
-      - name: credits
-        label: Crédits
-        component: credit
-        list: true
-      - name: body
-        label: Contenu
-        type: rich-text
 
   - name: essais
     label: Essais
     type: collection
     path: src/content/essais
-    filename: "{fields.essai.editorial_details.title}.md"
+    filename: "{fields.book.editorial_details.title}.md"
     fields:
       - name: book
         label: Essai
         component: book
+        required: true
       - name: body
         label: Contenu
         type: rich-text
@@ -165,7 +151,7 @@ content:
     type: group
     items:
       - name: tags-theatre-musical
-        label: Tags (Théatre musical)
+        label: Tags (Théâtre musical)
         type: collection
         path: src/content/articles/theatre-musical/tags
         filename: "{fields.label}.md"
@@ -179,7 +165,7 @@ content:
             required: true
             type: text
       - name: articles-theatre-musical
-        label: Articles (Théatre musical)
+        label: Articles (Théâtre musical)
         type: collection
         path: src/content/articles/theatre-musical/articles
         filename: "{fields.editorial_details.title}.md"
@@ -187,6 +173,7 @@ content:
           - name: editorial_details
             label: Informations éditoriales
             component: editorial-details
+            required: true
           - name: tags
             label: Tags
             type: reference
@@ -222,6 +209,7 @@ content:
           - name: editorial_details
             label: Informations éditoriales
             component: editorial-details
+            required: true
           - name: tags
             label: Tags
             type: reference
