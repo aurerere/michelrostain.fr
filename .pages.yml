@@ -47,9 +47,6 @@ components:
         required: true
         options:
           time: false
-      - name: body
-        label: Contenu
-        type: rich-text
       - name: resources
         label: Ressources
         component: resource
@@ -76,7 +73,6 @@ components:
         type: image
         required: true
         options:
-          unique: true
           extensions: [jpg, png, webp]
           rename: true
       - name: publisher
@@ -86,7 +82,7 @@ components:
       - name: isbn
         label: ISBN
         type: string
-      - name: link_to_book
+      - name: publisher_url
         label: "Lien vers la référence chez l'éditeur"
         type: string
       - name: featured
@@ -127,9 +123,12 @@ content:
         path: src/content/romans
         filename: "{fields.roman.editorial_details.title}.md"
         fields:
-          - name: roman
+          - name: book
             label: Roman
             component: book
+          - name: body
+            label: Contenu
+            type: rich-text
 
   - name: theatre
     label: Pièces de théatre
@@ -144,6 +143,9 @@ content:
         label: Crédits
         component: credit
         list: true
+      - name: body
+        label: Contenu
+        type: rich-text
 
   - name: essais
     label: Essais
@@ -151,9 +153,12 @@ content:
     path: src/content/essais
     filename: "{fields.essai.editorial_details.title}.md"
     fields:
-      - name: essai
+      - name: book
         label: Essai
         component: book
+      - name: body
+        label: Contenu
+        type: rich-text
 
   - name: articles-group
     label: Articles
@@ -168,9 +173,11 @@ content:
           - name: label
             label: Label
             type: string
+            required: true
           - name: description
             label: Description
-            type: string
+            required: true
+            type: text
       - name: articles-theatre-musical
         label: Articles (Théatre musical)
         type: collection
@@ -182,11 +189,14 @@ content:
             component: editorial-details
           - name: tags
             label: Tags
-            list: true
             type: reference
             options:
               collection: tags-theatre-musical
               label: "{fields.label}"
+              multiple: true
+          - name: body
+            label: Contenu
+            type: rich-text
 
       
       - name: tags-divers
@@ -198,9 +208,11 @@ content:
           - name: label
             label: Label
             type: string
+            required: true
           - name: description
             label: Description
-            type: string
+            type: text
+            required: true
       - name: articles-divers
         label: Articles (Divers)
         type: collection
@@ -212,11 +224,14 @@ content:
             component: editorial-details
           - name: tags
             label: Tags
-            list: true
             type: reference
             options:
               collection: tags-divers
               label: "{fields.label}"
+              multiple: true
+          - name: body
+            label: Contenu
+            type: rich-text
 
   - name: mises-en-scene-group
     label: Mises en scène
@@ -231,6 +246,7 @@ content:
           - name: name
             label: Nom
             type: string
+            required: true
           - name: body
             label: Contenu
             type: rich-text
@@ -238,17 +254,33 @@ content:
         label: Mises en scène
         type: collection
         path: src/content/mises-en-scene
-        filename: "{fields.editorial_details.title}.md"
+        filename: "{fields.title}.md"
         fields:
-          - name: informations-editoriales
-            label: Informations éditoriales
-            component: editorial-details
-          - name: name
-            label: Nom
+          - name: title
+            label: Titre
             type: string
+            required: true
+          - name: creation_date
+            label: Date de création
+            type: date
+            required: true
+            options:
+              time: false
+          - name: resources
+            label: Ressources
+            component: resource
+            list: true
           - name: composer
             label: Compositeur
             type: reference
+            required: true
             options:
               collection: composers
               label: "{fields.name}"
+          - name: credits
+            label: Crédits
+            component: credit
+            list: true
+          - name: body
+            label: Contenu
+            type: rich-text
