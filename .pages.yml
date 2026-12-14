@@ -228,7 +228,7 @@ content:
       - name: composers
         label: Compositeurs
         type: collection
-        path: src/content/composers
+        path: src/content/compositeurs
         filename: "{fields.name}.md"
         fields:
           - name: name
