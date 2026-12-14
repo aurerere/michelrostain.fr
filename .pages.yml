@@ -225,7 +225,7 @@ content:
     label: Mises en scène
     type: group
     items:
-      - name: composers
+      - name: compositeurs
         label: Compositeurs
         type: collection
         path: src/content/compositeurs
@@ -263,7 +263,7 @@ content:
             type: reference
             required: true
             options:
-              collection: composers
+              collection: compositeurs
               label: "{fields.name}"
           - name: credits
             label: Crédits
