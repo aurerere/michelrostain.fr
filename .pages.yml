@@ -182,10 +182,6 @@ content:
             label: Label
             type: string
             required: true
-          - name: description
-            label: Description
-            required: true
-            type: text
       - name: articles-theatre-musical
         label: Articles (Théâtre musical)
         type: collection
@@ -217,10 +213,6 @@ content:
           - name: label
             label: Label
             type: string
-            required: true
-          - name: description
-            label: Description
-            type: text
             required: true
       - name: articles-divers
         label: Articles (Divers)
