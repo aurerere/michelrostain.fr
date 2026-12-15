@@ -274,9 +274,9 @@ content:
             label: Dates de création
             type: date
             required: true
+            list: true
             options:
               time: false
-              list: true
           - name: resources
             label: Ressources
             component: resource
