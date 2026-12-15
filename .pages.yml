@@ -122,6 +122,28 @@ content:
         label: Romans
         type: collection
         path: src/content/romans
+        view:
+          primary: book.editorial_details.title
+          fields:
+            - book.cover
+            - book.editorial_details.title
+            - book.editorial_details.authors
+            - book.editorial_details.publish_date
+            - book.publisher
+            - book.featured
+          sort:
+            - book.editorial_details.title
+            - book.editorial_details.publish_date
+            - book.publisher
+            - book.featured
+          search:
+            - book.editorial_details.title
+            - book.editorial_details.authors
+            - book.publisher
+            - book.isbn
+          default:
+            sort: book.editorial_details.publish_date
+            order: desc
         filename: "{fields.book.editorial_details.title}.md"
         fields:
           - name: book
