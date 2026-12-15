@@ -5,6 +5,10 @@ book:
     authors:
       - Michel Rostain
     publish_date: 2025-12-15
+    resources:
+      - label: Presse Nouvel Obs Février 2025
+        file: /media/le-nouvel-obs-février.pdf
+        type: document
   cover: /media/9782702185995-001-x.webp
   publisher: Calmann Levy
   isbn: "9782702185995"
