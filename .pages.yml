@@ -271,11 +271,12 @@ content:
             type: string
             required: true
           - name: creation_date
-            label: Date de création
+            label: Dates de création
             type: date
             required: true
             options:
               time: false
+              list: true
           - name: resources
             label: Ressources
             component: resource
