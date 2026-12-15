@@ -9,6 +9,9 @@ book:
       - label: Presse Nouvel Obs Février 2025
         file: /media/le-nouvel-obs-février.pdf
         type: document
+      - label: le-nouvel-obs- mars 2025
+        file: /media/le-nouvel-obs-mars.pdf
+        type: document
   cover: /media/9782702185995-001-x.webp
   publisher: Calmann Levy
   isbn: "9782702185995"
