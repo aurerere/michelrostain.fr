@@ -1,0 +1,3 @@
+---
+label: De l'opéra
+---
