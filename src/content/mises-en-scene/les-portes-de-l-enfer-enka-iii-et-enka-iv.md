@@ -55,4 +55,4 @@ credits:
 **Le Matin**
 
 *Enka III* - la première partie des « Portes de l’enfer » fut commandée par l’Opéra de Paris en 1978.  
-La seconde partie, *Enka IV,* une commande d’Etat, fut mise en scène par Michel Rostain en 1986. Les deux parties de cet opéra furent un événement à la Grande Halle de la Vilette, à Montpellier, Cannes, Avignon, Nice, sous le titre « Les Portes de l’Enfer ».
+La seconde partie, *Enka IV,* une commande d’Etat et de Michel Rostain, fut mise en scène par Michel Rostain en 1986. Les deux parties de cet opéra furent un événement à la Grande Halle de la Vilette, à Montpellier, Cannes, Avignon, Nice, sous le titre « Les Portes de l’Enfer ».
