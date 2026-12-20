@@ -1,18 +1,12 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { getCollection } from "astro:content";
 import ContentWrapper from "../../components/ContentWrapper.astro";
 import ListPreview from "../../components/ListPreview.astro";
-import ArticleListItem from "../../components/ArticleListItem.astro";
 import BreadCrumb from "../../components/BreadCrumb.astro";
+import { ArticleRepository } from "../../lib/domains/article/article.repository.ts";
 
-const articles = await getCollection("articles");
-
-const theatre = articles
-  .filter((a) => a.data.kind === "lyrical_and_musical_theater")
-  .slice(0, 4);
-
-const misc = articles.filter((a) => a.data.kind === "misc").slice(0, 4);
+const tagsTheatreMusical = await ArticleRepository.TheatreMusical.Tag.getAll();
+const diversTags = await ArticleRepository.Divers.Tag.getAll();
 ---
 
 <Layout>
@@ -25,9 +19,9 @@ const misc = articles.filter((a) => a.data.kind === "misc").slice(0, 4);
         url: "/articles/theatre-musical",
       }}
     />
-    {theatre.map((article) => (
-      <ArticleListItem entry={article} />
-    ))}
+    <!--{theatre.map((article) => (-->
+    <!--  <ArticleListItem entry={article} />-->
+    <!--))}-->
 
     <ListPreview
       label="Divers"
@@ -36,8 +30,8 @@ const misc = articles.filter((a) => a.data.kind === "misc").slice(0, 4);
         url: "/articles/divers",
       }}
     />
-    {misc.map((article) => (
-      <ArticleListItem entry={article} />
-    ))}
+    <!--{misc.map((article) => (-->
+    <!--  <ArticleListItem entry={article} />-->
+    <!--))}-->
   </ContentWrapper>
 </Layout>

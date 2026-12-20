@@ -1,22 +1,21 @@
 ---
 import MenuLink from "../components/MenuLink.astro";
+import { BookUtils } from "../lib/domains/book/book.utils.ts";
+import { ArticleUtils } from "../lib/domains/article/article.utils.ts";
 ---
 
 <>
   <li>
-    <MenuLink label="Romans" to="/romans" />
-  </li>
-  <li>
-    <MenuLink label="Pièces de théatre" to="/theatre" />
-  </li>
-  <li>
-    <MenuLink label="Essais" to="/essais" />
-  </li>
-  <li>
-    <MenuLink label="Articles" to="/articles" />
+    <MenuLink label="Romans" to={BookUtils.Roman.path} />
   </li>
   <li>
     <MenuLink label="Mises en scène" to="/compositeurs" />
+  </li>
+  <li>
+    <MenuLink label="Essais" to={BookUtils.Essai.path} />
+  </li>
+  <li>
+    <MenuLink label="Articles" to={ArticleUtils.Root.path} />
   </li>
   <li>
     <MenuLink label="Biographie" to="/biographie" />

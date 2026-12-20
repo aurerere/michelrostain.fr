@@ -1,32 +1,31 @@
 ---
-import type { CollectionEntry, ReferenceDataEntry } from "astro:content";
+import type { Book } from "../lib/domains/book/book.types.ts";
+import { BookUtils } from "../lib/domains/book/book.utils.ts";
 
 interface Props {
-  entry: CollectionEntry<"books">;
+  entry: Book;
 }
 
 const { entry } = Astro.props;
 ---
 
-<a
-  href={`/${entry.data.kind === "essay" ? "essais" : "romans"}/${entry.id}`}
-  transition:name={`book-card-${entry.id}`}
->
+<a href={BookUtils.getUrl(entry)} transition:name={`book-card-${entry.id}`}>
   <div class="item">
     <img
-      src={entry.data.covers[0] ?? ""}
-      alt={`Couverture de '${entry.data.title}'`}
+      src={entry.data.book.cover}
+      alt={`Couverture de '${entry.data.book.editorial_details.title}'`}
       transition:name={`book-cover-${entry.id}`}
     />
     <div class="desc">
-      <h4
+      <h5
         class="no-margin book-title"
         transition:name={`book-title-${entry.id}`}
       >
-        {entry.data.title}
-      </h4>
+        {entry.data.book.editorial_details.title}
+      </h5>
       <p class="no-margin muted">
-        {entry.data.publish_at.getFullYear()} • {entry.data.publisher}
+        {entry.data.book.editorial_details.publish_date.getFullYear()} •{" "}
+        {entry.data.book.publisher}
       </p>
     </div>
   </div>
@@ -44,7 +43,7 @@ const { entry } = Astro.props;
     text-decoration: none;
   }
 
-  a h4 {
+  a h5 {
     color: var(--text-color);
     text-decoration: underline;
     text-underline-position: under;
@@ -52,7 +51,7 @@ const { entry } = Astro.props;
     transition: all 200ms ease-in-out;
   }
 
-  a:hover h4 {
+  a:hover h5 {
     text-decoration-thickness: 2px;
   }
 

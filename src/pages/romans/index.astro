@@ -1,12 +1,8 @@
 ---
-import { getCollection } from "astro:content";
 import BooksListPage from "../../layouts/BooksListPage.astro";
+import { BookRepository } from "../../lib/domains/book/book.repository.ts";
 
-const books = await getCollection("books");
-
-const novels = books
-  .filter((book) => book.data.kind === "novel")
-  .sort((a, b) => b.data.publish_at.getTime() - a.data.publish_at.getTime());
+const romans = await BookRepository.Roman.getAll();
 ---
 
-<BooksListPage entries={novels} kind="novel" />
+<BooksListPage entries={romans} collection="romans" />

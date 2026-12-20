@@ -1,28 +1,19 @@
 ---
-import { Icon } from "astro-icon/components";
 import ContentWrapper from "../components/ContentWrapper.astro";
 import Layout from "../layouts/Layout.astro";
-import { getCollection, getEntry, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import BookListItem from "../components/BookListItem.astro";
 import ListPreview from "../components/ListPreview.astro";
-import ArticleListItem from "../components/ArticleListItem.astro";
+import { BookRepository } from "../lib/domains/book/book.repository.ts";
 
-const bio = await getEntry({
-  collection: "pages",
-  id: "home",
-});
-
-const books = await getCollection("books");
-
-const novels = books
-  .filter((book) => book.data.kind === "novel")
-  .sort((a, b) => a.data.publish_at.getTime() - b.data.publish_at.getTime());
-
-const essays = books
-  .filter((book) => book.data.kind === "essay")
-  .sort((a, b) => a.data.publish_at.getTime() - b.data.publish_at.getTime());
-
-const articles = (await getCollection("articles")).slice(0, 5);
+const [romans, essais, bio] = await Promise.all([
+  BookRepository.Roman.getFeatured(),
+  BookRepository.Essai.getFeatured(),
+  getEntry({
+    collection: "pages",
+    id: "home",
+  }),
+]);
 
 const { Content: Bio } = await render(bio);
 ---
@@ -41,25 +32,15 @@ const { Content: Bio } = await render(bio);
       }}
     />
     <div class="list-horizontal">
-      {novels.map((entry) => (
+      {romans.map((entry) => (
         <BookListItem entry={entry} />
       ))}
     </div>
     <hr />
     <ListPreview label="Essais" />
     <div class="list-horizontal">
-      {essays.map((entry) => (
+      {essais.map((entry) => (
         <BookListItem entry={entry} />
-      ))}
-    </div>
-    <hr />
-    <ListPreview
-      label="Articles"
-      more={{ url: "/articles", label: "Tout les articles" }}
-    />
-    <div class="list-vertical">
-      {articles.map((article) => (
-        <ArticleListItem entry={article} />
       ))}
     </div>
   </ContentWrapper>

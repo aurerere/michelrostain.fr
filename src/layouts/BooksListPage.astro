@@ -1,22 +1,25 @@
 ---
-import type { CollectionEntry } from "astro:content";
 import BreadCrumb from "../components/BreadCrumb.astro";
 import Layout from "./Layout.astro";
 import ContentWrapper from "../components/ContentWrapper.astro";
 import BookListItem from "../components/BookListItem.astro";
+import type { Book, BookCollection } from "../lib/domains/book/book.types.ts";
+import { BookUtils } from "../lib/domains/book/book.utils.ts";
 
-interface Props {
-  entries: CollectionEntry<"books">[];
-  kind: CollectionEntry<"books">["data"]["kind"];
-}
+type Props = {
+  [T in BookCollection]: {
+    collection: T;
+    entries: Book<T>[];
+  };
+}[BookCollection];
 
-const { entries, kind } = Astro.props;
+const { entries, collection } = Astro.props;
 ---
 
 <Layout>
   <ContentWrapper>
     <BreadCrumb
-      current={kind === "essay" ? "Essais" : "Romans"}
+      current={BookUtils.forCollection(collection).label}
       previous={[]}
     />
     <div class="list-horizontal">

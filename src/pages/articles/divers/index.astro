@@ -1,2 +1,10 @@
 ---
+import { getCollection } from "astro:content";
+import ArticlesPage from "../../../layouts/ArticlesPage.astro";
+
+const articles = (await getCollection("articles")).filter(
+  (article) => article.data.kind === "misc",
+);
 ---
+
+<ArticlesPage kind="misc" entries={articles} />

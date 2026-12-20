@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import Tag from "./Tag.astro";
 interface Props {
   entry: CollectionEntry<"articles">;
 }
@@ -18,6 +19,11 @@ const { entry } = Astro.props;
     <p class="no-margin muted" transition:name={`article-meta-${entry.id}`}>
       {entry.data.authors.join(", ")} · {entry.data.publish_at.getFullYear()}
     </p>
+    <div class="tags">
+      {entry.data.tags.map((tag) => (
+        <Tag title={tag} />
+      ))}
+    </div>
   </div>
 </a>
 <hr />
@@ -46,6 +52,12 @@ const { entry } = Astro.props;
   .item {
     display: flex;
     flex-direction: column;
+    gap: var(--s8);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--s8);
   }
 </style>

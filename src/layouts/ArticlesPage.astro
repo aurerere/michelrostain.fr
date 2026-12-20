@@ -1,0 +1,69 @@
+---
+import { type CollectionEntry, getCollection } from "astro:content";
+import ArticleListItem from "../components/ArticleListItem.astro";
+import BreadCrumb from "../components/BreadCrumb.astro";
+import ContentWrapper from "../components/ContentWrapper.astro";
+import Tag from "../components/Tag.astro";
+import Layout from "./Layout.astro";
+
+interface Props {
+  kind: CollectionEntry<"articles">["data"]["kind"];
+  entries: CollectionEntry<"articles">[];
+  focusedTag?: string;
+}
+
+const { kind, entries: _entries, focusedTag } = Astro.props;
+
+const entries = _entries.filter((entry) =>
+  focusedTag ? entry.data.tags.includes(focusedTag) : true,
+);
+
+const tags = Array.from(
+  entries.reduce<Set<string>>((acc, current) => {
+    for (const tag of current.data.tags) {
+      acc.add(tag);
+    }
+    return acc;
+  }, new Set()),
+);
+---
+
+<Layout>
+  <ContentWrapper>
+    <BreadCrumb
+      current={
+        kind === "lyrical_and_musical_theater" ? "Théatre musical" : "Divers"
+      }
+      previous={[{ label: "Articles", url: "/articles" }]}
+    />
+    <h2>Tags</h2>
+    <div class="tags">
+      {tags.map((tag) => (
+        <a
+          href={`/articles/${kind === "misc" ? "divers" : "theatre-musical"}/tags/${tag}`}
+        >
+          <Tag title={tag} active={focusedTag === tag} />
+        </a>
+      ))}
+    </div>
+
+    <div>
+      {entries.map((article) => (
+        <ArticleListItem entry={article} />
+      ))}
+    </div>
+  </ContentWrapper>
+</Layout>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s8);
+    margin-bottom: var(--s48);
+  }
+
+  a {
+    text-decoration: none;
+  }
+</style>

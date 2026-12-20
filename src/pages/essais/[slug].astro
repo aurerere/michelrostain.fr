@@ -1,23 +1,16 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
 import BookPage from "../../layouts/BookPage.astro";
+import type { InferGetStaticPropsType } from "astro";
+import { generateStaticPaths } from "../../lib/utils.ts";
+import { BookRepository } from "../../lib/domains/book/book.repository.ts";
 
 export async function getStaticPaths() {
-  const books = (await getCollection("books")).filter(
-    (book) => book.data.kind === "essay",
-  );
-
-  return books.map((book) => ({
-    params: { slug: book.id },
-    props: { book },
-  }));
+  return generateStaticPaths(await BookRepository.Essai.getAll());
 }
 
-interface Props {
-  book: CollectionEntry<"books">;
-}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { book } = Astro.props;
+const { entry } = Astro.props;
 ---
 
-<BookPage entry={book} />
+<BookPage entry={entry} />

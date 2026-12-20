@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  active?: boolean;
+}
+const { title, active = false } = Astro.props;
+---
+
+<div class:list={[active && "active"]}>
+  <span class="hashtag">#</span> {title}
+</div>
+
+<style>
+  div {
+    padding: var(--s4);
+    border-radius: var(--r8);
+    background: var(--bg-elevation-1);
+    width: fit-content;
+    color: var(--muted-color);
+    border: 2px solid transparent;
+  }
+
+  .active {
+    border: 2px solid var(--accent-color);
+  }
+
+  .hashtag {
+    color: var(--accent-color);
+  }
+</style>

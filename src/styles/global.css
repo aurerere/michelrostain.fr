@@ -27,7 +27,7 @@
   --muted-color: #424141;
   --accent-color: #3f51b5;
   --bg: #fbede4;
-  --bg-elevation-1: #efe8d5;
+  --bg-elevation-1: #ede1d8;
   --lightgrey: #bcbcbc;
   --header-height: 88px;
   --contained-header-height: calc(var(--header-height) + var(--s24) * 2);
@@ -101,10 +101,14 @@ h2 {
 }
 
 h3 {
-  font-size: 1.4rem;
+  font-size: 1.6rem;
 }
 
 h4 {
+  font-size: 1.4rem;
+}
+
+h5 {
   font-size: 1.2rem;
 }
 
@@ -185,4 +189,9 @@ img {
 hr {
   margin-top: var(--s24);
   margin-bottom: var(--s24);
+  
+  border: none;
+  background: black;
+  height: 1px;
+  border-bottom: 4px solid var(--font-default);
 }

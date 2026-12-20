@@ -1,12 +1,16 @@
 ---
-import { type CollectionEntry, render } from "astro:content";
+import { render } from "astro:content";
 import Layout from "./Layout.astro";
 import ContentWrapper from "../components/ContentWrapper.astro";
 import BreadCrumb from "../components/BreadCrumb.astro";
 import { Icon } from "astro-icon/components";
+import type { Book } from "../lib/domains/book/book.types.ts";
+import { BookUtils } from "../lib/domains/book/book.utils.ts";
+import { ResourceUtils } from "../lib/domains/resource/resource.utils.ts";
+import ResourceItem from "../components/ResourceItem.astro";
 
 interface Props {
-  entry: CollectionEntry<"books">;
+  entry: Book;
 }
 
 const { entry } = Astro.props;
@@ -17,43 +21,50 @@ const { Content } = await render(entry);
 <Layout>
   <ContentWrapper>
     <BreadCrumb
-      current={entry.data.title}
+      current={entry.data.book.editorial_details.title}
       previous={[
-        entry.data.kind === "essay"
-          ? { url: "/essais", label: "Essais" }
-          : { url: "/romans", label: "Romans" },
+        {
+          label: BookUtils.forCollection(entry.collection).label,
+          url: BookUtils.forCollection(entry.collection).path,
+        },
       ]}
     />
     <div class="intro">
       <div class="cover">
         <img
-          src={entry.data.covers[0] ?? ""}
-          alt={`Couverture de '${entry.data.title}'`}
+          src={entry.data.book.cover}
+          alt={`Couverture de '${entry.data.book.editorial_details.title}'`}
           transition:name={`book-cover-${entry.id}`}
         />
       </div>
 
       <div class="info">
-        <h2 transition:name={`book-title-${entry.id}`}>{entry.data.title}</h2>
+        <h2 transition:name={`book-title-${entry.id}`}>
+          {entry.data.book.editorial_details.title}
+        </h2>
         <div class="data">
           <span class="semibold">Auteur(s)</span> :{" "}
-          {entry.data.authors.join(", ")}
+          {entry.data.book.editorial_details.authors.join(", ")}
         </div>
         <div class="data">
-          <span class="semibold">Éditeur</span> : {entry.data.publisher}
+          <span class="semibold">Éditeur</span> : {entry.data.book.publisher}
         </div>
         <div class="data">
           <span class="semibold">Année de publication</span> :{" "}
-          {entry.data.publish_at.getFullYear()}
+          {entry.data.book.editorial_details.publish_date.getFullYear()}
         </div>
-        {entry.data.isbn && (
+        {entry.data.book.isbn && (
           <div class="data">
-            <span class="semibold">ISBN</span> : {entry.data.isbn}
+            <span class="semibold">ISBN</span> : {entry.data.book.isbn}
           </div>
         )}
 
         <div class="publisher">
-          <a href={entry.data.link} target="_blank" class="publisher-url">
+          <a
+            href={entry.data.book.publisher_url}
+            target="_blank"
+            class="external-url"
+          >
             Page de l'éditeur <Icon name="external-link" />
           </a>
         </div>
@@ -65,6 +76,18 @@ const { Content } = await render(entry);
     <div class="content" id="md">
       <Content />
     </div>
+
+    {entry.data.book.editorial_details.resources.length > 0 && (
+      <>
+        <hr />
+        <div class="resources">
+          <h3 class="no-margin">Ressources</h3>
+          {entry.data.book.editorial_details.resources.map((resource) => (
+            <ResourceItem resource={resource} />
+          ))}
+        </div>
+      </>
+    )}
   </ContentWrapper>
 </Layout>
 
@@ -99,7 +122,7 @@ const { Content } = await render(entry);
     margin-top: var(--s8);
   }
 
-  .publisher-url {
+  .external-url {
     display: flex;
     align-items: center;
     gap: var(--s4);
@@ -107,5 +130,11 @@ const { Content } = await render(entry);
 
   .intro {
     margin-bottom: var(--s24);
+  }
+
+  .resources {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s8);
   }
 </style>

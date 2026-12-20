@@ -1,2 +1,37 @@
 ---
+import { getCollection } from "astro:content";
+import ArticlesPage from "../../../../layouts/ArticlesPage.astro";
+
+export async function getStaticPaths() {
+  const articles = (await getCollection("articles")).filter(
+    (article) => article.data.kind === "lyrical_and_musical_theater",
+  );
+
+  return Array.from(
+    articles.reduce((acc, current) => {
+      for (const tag of current.data.tags) {
+        acc.add(tag);
+      }
+      return acc;
+    }, new Set<string>()),
+  ).map((tag) => ({
+    params: {
+      slug: tag,
+    },
+  }));
+}
+
+const { slug } = Astro.params;
+
+const articles = (await getCollection("articles")).filter(
+  (article) =>
+    article.data.kind === "lyrical_and_musical_theater" &&
+    article.data.tags.includes(slug),
+);
 ---
+
+<ArticlesPage
+  kind="lyrical_and_musical_theater"
+  entries={articles}
+  focusedTag={slug}
+/>
