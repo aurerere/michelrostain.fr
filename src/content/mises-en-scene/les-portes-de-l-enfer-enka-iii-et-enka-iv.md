@@ -15,12 +15,12 @@ credits:
     name: Philippe Bender, Detlef Kieffer, Mirella Giardelli, Alexandre Myra
   - role: Décors et costumes
     name: Jean-Baptiste Mannessier
-  - role: Ténor
-    name: Paul Slavitch
+  - role: Baryton
+    name: Pavel Slavitch
   - role: Soprano
     name: Yumi Mara
   - role: Baryton
-    name: Jacques Boma
+    name: Jacques Bona
 ---
 ***++Enka III (1983)++** - Un couple, certainement un couple solide. Il est européen. Elle est japonaise, plus jeune que lui. Un jeune homme japonais s’éprend de cette femme. Keça résiste. Alors il la viole. La suite est insupportable. Désespérée - doutes sur elle-même, doutes sur son mari - Keça se suicide.*
 
