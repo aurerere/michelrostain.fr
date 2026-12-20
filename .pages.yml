@@ -11,7 +11,7 @@ components:
         label: Lien externe
         fields:
           - name: label
-            label: Label
+            label: Libelé
             type: string
             required: true
           - name: url
