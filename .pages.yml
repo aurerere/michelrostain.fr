@@ -119,7 +119,7 @@ content:
             label: Contenu
             type: rich-text
       - name: romans
-        label: Romans
+        label: Titres
         type: collection
         path: src/content/romans
         view:
