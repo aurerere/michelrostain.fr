@@ -1,0 +1,8 @@
+---
+import BooksListPage from "@layouts/BooksListPage.astro";
+import { BookRepository } from "@lib/domains/book/book.repository.ts";
+
+const romans = await BookRepository.Roman.getAll();
+---
+
+<BooksListPage entries={romans} collection="romans" />

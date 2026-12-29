@@ -1,8 +1,0 @@
----
-import ArticlesPage from "../../../layouts/ArticlesPage.astro";
-import { ArticleRepository } from "../../../lib/domains/article/article.repository.ts";
-
-const articles = await ArticleRepository.TheatreMusical.getAll();
----
-
-<ArticlesPage kind="lyrical_and_musical_theater" entries={articles} />

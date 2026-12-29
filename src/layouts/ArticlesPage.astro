@@ -1,54 +1,49 @@
 ---
-import { type CollectionEntry, getCollection } from "astro:content";
 import ArticleListItem from "../components/ArticleListItem.astro";
 import BreadCrumb from "../components/BreadCrumb.astro";
 import ContentWrapper from "../components/ContentWrapper.astro";
 import Tag from "../components/Tag.astro";
 import Layout from "./Layout.astro";
+import type {
+  Article,
+  ArticleCollection,
+} from "../lib/domains/article/article.types.ts";
+import { ArticleRepository } from "../lib/domains/article/article.repository.ts";
+import { ArticleUtils } from "../lib/domains/article/article.utils.ts";
 
-interface Props {
-  kind: CollectionEntry<"articles">["data"]["kind"];
-  entries: CollectionEntry<"articles">[];
-  focusedTag?: string;
-}
+type Props = {
+  [T in ArticleCollection]: {
+    collection: T;
+    entries: Article<T>[];
+    focusedTagId?: string;
+  };
+}[ArticleCollection];
 
-const { kind, entries: _entries, focusedTag } = Astro.props;
+const { collection, entries, focusedTagId } = Astro.props;
 
-const entries = _entries.filter((entry) =>
-  focusedTag ? entry.data.tags.includes(focusedTag) : true,
+const filteredEntries = entries.filter((e) =>
+  focusedTagId ? e.data.tags.some((tag) => tag.id === focusedTagId) : true,
 );
 
-const tags = Array.from(
-  entries.reduce<Set<string>>((acc, current) => {
-    for (const tag of current.data.tags) {
-      acc.add(tag);
-    }
-    return acc;
-  }, new Set()),
-);
+const tags = await ArticleRepository.forCollection(collection).Tag.getAll();
 ---
 
 <Layout>
   <ContentWrapper>
     <BreadCrumb
-      current={
-        kind === "lyrical_and_musical_theater" ? "Théatre musical" : "Divers"
-      }
+      current={ArticleUtils.forCollection(collection).label}
       previous={[{ label: "Articles", url: "/articles" }]}
     />
-    <h2>Tags</h2>
     <div class="tags">
       {tags.map((tag) => (
-        <a
-          href={`/articles/${kind === "misc" ? "divers" : "theatre-musical"}/tags/${tag}`}
-        >
-          <Tag title={tag} active={focusedTag === tag} />
+        <a href={ArticleUtils.forCollection(collection).pathForTagId(tag.id)}>
+          <Tag tag={tag} active={focusedTagId === tag.id} />
         </a>
       ))}
     </div>
 
     <div>
-      {entries.map((article) => (
+      {filteredEntries.map((article) => (
         <ArticleListItem entry={article} />
       ))}
     </div>

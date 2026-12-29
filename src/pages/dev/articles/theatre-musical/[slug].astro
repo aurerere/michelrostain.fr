@@ -1,0 +1,19 @@
+---
+import { generateStaticPaths } from "@lib/utils.ts";
+import { ArticleRepository } from "@lib/domains/article/article.repository.ts";
+import type { Article } from "@lib/domains/article/article.types.ts";
+import ArticlePage from "@layouts/ArticlePage.astro";
+
+export async function getStaticPaths() {
+  const articles = await ArticleRepository.TheatreMusical.getAll();
+  return generateStaticPaths(articles);
+}
+
+interface Props {
+  entry: Article;
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticlePage entry={entry} />

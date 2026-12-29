@@ -1,29 +1,25 @@
 ---
-import type { CollectionEntry } from "astro:content";
-import Tag from "./Tag.astro";
+import type { Article } from "../lib/domains/article/article.types.ts";
+import { ArticleUtils } from "../lib/domains/article/article.utils.ts";
 interface Props {
-  entry: CollectionEntry<"articles">;
+  entry: Article;
 }
 
 const { entry } = Astro.props;
 ---
 
 <a
-  href={`/articles/${entry.data.kind === "misc" ? "divers" : "theatre-musical"}/${entry.id}`}
+  href={ArticleUtils.forCollection(entry.collection).pathForId(entry.id)}
   transition:name={`article-card-${entry.id}`}
 >
   <div class="item">
     <h4 class="no-margin" transition:name={`article-title-${entry.id}`}>
-      {entry.data.title}
+      {entry.data.editorial_details.title}
     </h4>
     <p class="no-margin muted" transition:name={`article-meta-${entry.id}`}>
-      {entry.data.authors.join(", ")} · {entry.data.publish_at.getFullYear()}
+      {entry.data.editorial_details.authors.join(", ")} ·{" "}
+      {entry.data.editorial_details.publish_date.getFullYear()}
     </p>
-    <div class="tags">
-      {entry.data.tags.map((tag) => (
-        <Tag title={tag} />
-      ))}
-    </div>
   </div>
 </a>
 <hr />

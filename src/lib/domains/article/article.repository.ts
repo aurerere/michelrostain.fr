@@ -26,4 +26,12 @@ export class ArticleRepository {
     "articlesTheatreMusical",
   );
   static readonly Divers = new ArticleCollectionRepository("articlesDivers");
+  static forCollection(collection: ArticleCollection) {
+    switch (collection) {
+      case "articlesTheatreMusical":
+        return this.TheatreMusical;
+      case "articlesDivers":
+        return this.Divers;
+    }
+  }
 }

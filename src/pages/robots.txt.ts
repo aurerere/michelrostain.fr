@@ -1,17 +1,14 @@
-import { type APIRoute } from "astro";
-import { SITE } from "../config.ts";
+import type { APIRoute } from "astro";
 
-const robots = `
-User-agent: Googlebot
-Disallow: /nogooglebot/
-
+export const GET: APIRoute = ({ site }) => {
+  const robots = `
 User-agent: *
 Allow: /
 
-Sitemap: ${new URL("sitemap-index.xml", SITE.website).href}
+Sitemap: ${new URL("sitemap-index.xml", site).href}
 `.trim();
 
-export const GET: APIRoute = () =>
-  new Response(robots, {
-    headers: { "Content-Type": "text/plain" },
+  return new Response(robots, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
+};

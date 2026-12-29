@@ -1,0 +1,2 @@
+ErrorDocument 404 /dev/404/index.html
+ErrorDocument 403 /dev/404/index.html

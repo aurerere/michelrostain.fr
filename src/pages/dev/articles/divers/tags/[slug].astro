@@ -1,0 +1,20 @@
+---
+import ArticlesPage from "@layouts/ArticlesPage.astro";
+import { ArticleRepository } from "@lib/domains/article/article.repository.ts";
+import { generateStaticPaths } from "@lib/utils.ts";
+
+export async function getStaticPaths() {
+  const tags = await ArticleRepository.Divers.Tag.getAll();
+  return generateStaticPaths(tags);
+}
+
+const articles = await ArticleRepository.Divers.getAll();
+
+const { slug } = Astro.params;
+---
+
+<ArticlesPage
+  collection="articlesDivers"
+  entries={articles}
+  focusedTagId={slug}
+/>

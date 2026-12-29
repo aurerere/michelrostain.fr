@@ -1,0 +1,8 @@
+---
+import ArticlesPage from "@layouts/ArticlesPage.astro";
+import { ArticleRepository } from "@lib/domains/article/article.repository.ts";
+
+const articles = await ArticleRepository.TheatreMusical.getAll();
+---
+
+<ArticlesPage collection="articlesTheatreMusical" entries={articles} />

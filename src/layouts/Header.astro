@@ -1,11 +1,12 @@
 ---
 import { Icon } from "astro-icon/components";
 import Menu from "./Menu.astro";
+import { href } from "@lib/utils.ts";
 ---
 
 <header>
   <div class="right">
-    <a class="no-decoration" href="/">
+    <a class="no-decoration" href={href("/")}>
       <h1 class="no-margin">Michel Rostain</h1>
     </a>
   </div>

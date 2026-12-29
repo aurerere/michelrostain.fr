@@ -1,8 +1,8 @@
 ---
-import BookPage from "../../layouts/BookPage.astro";
 import type { InferGetStaticPropsType } from "astro";
-import { generateStaticPaths } from "../../lib/utils.ts";
-import { BookRepository } from "../../lib/domains/book/book.repository.ts";
+import { generateStaticPaths } from "@lib/utils.ts";
+import { BookRepository } from "@lib/domains/book/book.repository.ts";
+import BookPage from "@layouts/BookPage.astro";
 
 export async function getStaticPaths() {
   return generateStaticPaths(await BookRepository.Roman.getAll());

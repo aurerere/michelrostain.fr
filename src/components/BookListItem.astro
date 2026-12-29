@@ -9,7 +9,10 @@ interface Props {
 const { entry } = Astro.props;
 ---
 
-<a href={BookUtils.getUrl(entry)} transition:name={`book-card-${entry.id}`}>
+<a
+  href={BookUtils.forCollection(entry.collection).pathForId(entry.id)}
+  transition:name={`book-card-${entry.id}`}
+>
   <div class="item">
     <img
       src={entry.data.book.cover}

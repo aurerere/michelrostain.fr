@@ -1,92 +1,62 @@
 ---
-import ContentWrapper from "../components/ContentWrapper.astro";
-import Layout from "../layouts/Layout.astro";
-import { getEntry, render } from "astro:content";
-import BookListItem from "../components/BookListItem.astro";
-import ListPreview from "../components/ListPreview.astro";
-import { BookRepository } from "../lib/domains/book/book.repository.ts";
+import "../styles/global.css";
+import { SITE } from "../config.ts";
 
-const [romans, essais, bio] = await Promise.all([
-  BookRepository.Roman.getFeatured(),
-  BookRepository.Essai.getFeatured(),
-  getEntry({
-    collection: "pages",
-    id: "home",
-  }),
-]);
+const { title, author, desc } = SITE;
 
-const { Content: Bio } = await render(bio);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
-<Layout>
-  <ContentWrapper>
-    <div class="about" id="md">
-      <Bio />
-    </div>
-    <hr />
-    <ListPreview
-      label="Romans"
-      more={{
-        url: "/romans",
-        label: "Plus",
-      }}
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- General Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={desc} />
+    <meta name="author" content={author} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonicalURL} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={desc} />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gloock&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
     />
-    <div class="list-horizontal">
-      {romans.map((entry) => (
-        <BookListItem entry={entry} />
-      ))}
-    </div>
-    <hr />
-    <ListPreview label="Essais" />
-    <div class="list-horizontal">
-      {essais.map((entry) => (
-        <BookListItem entry={entry} />
-      ))}
-    </div>
-  </ContentWrapper>
-</Layout>
+  </head>
+  <body>
+    <h1>Michel Rostain</h1>
+    <p>Site en construction.</p>
+  </body>
+</html>
 
 <style>
-  .list-horizontal {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    width: 100%;
-    gap: var(--s16);
-    margin-bottom: var(--s24);
-  }
-
-  .header {
+  body {
     display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     align-items: center;
-    gap: var(--s16);
-    margin-bottom: 1rem;
+    justify-content: center;
   }
 
-  .more {
-    display: flex;
-    align-items: center;
-    gap: var(--s4);
-  }
-
-  .about {
-    margin-bottom: var(--s24);
-  }
-
-  @media (max-width: 810px) {
-    .list-horizontal {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  @media (max-width: 620px) {
-    .list-horizontal {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 430px) {
-    .list-horizontal {
-      grid-template-columns: 1fr;
-    }
+  main {
+    flex-grow: 1;
   }
 </style>

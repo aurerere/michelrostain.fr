@@ -1,0 +1,66 @@
+---
+import BreadCrumb from "@components/BreadCrumb.astro";
+import ContentWrapper from "@components/ContentWrapper.astro";
+import ListPreview from "@components/ListPreview.astro";
+import Tag from "@components/Tag.astro";
+import Layout from "@layouts/Layout.astro";
+import { ArticleRepository } from "@lib/domains/article/article.repository.ts";
+import { ArticleUtils } from "@lib/domains/article/article.utils.ts";
+
+const tagsTheatreMusical = await ArticleRepository.TheatreMusical.Tag.getAll();
+const tagsDivers = await ArticleRepository.Divers.Tag.getAll();
+---
+
+<Layout>
+  <ContentWrapper>
+    <BreadCrumb current="Articles" previous={[]} />
+    <ListPreview
+      label="Théatre musical"
+      more={{
+        label: "Tout le théatre musical",
+        url: ArticleUtils.TheatreMusical.path,
+      }}
+    />
+    <div class="tags">
+      {tagsTheatreMusical.map((tag) => (
+        <a href={ArticleUtils.TheatreMusical.pathForTagId(tag.id)}>
+          <Tag tag={tag} />
+        </a>
+      ))}
+    </div>
+
+    <ListPreview
+      label="Divers"
+      more={{
+        label: "Tout les articles divers",
+        url: ArticleUtils.Divers.path,
+      }}
+    />
+    <div class="tags">
+      {tagsDivers.map((tag) => (
+        <a href={ArticleUtils.Divers.pathForTagId(tag.id)}>
+          <Tag tag={tag} />
+        </a>
+      ))}
+    </div>
+  </ContentWrapper>
+</Layout>
+
+<style>
+  .tags {
+    margin-bottom: var(--s48);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s8);
+  }
+
+  a {
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+  }
+</style>

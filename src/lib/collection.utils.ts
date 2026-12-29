@@ -1,4 +1,5 @@
 import type { CollectionDetails } from "./types.ts";
+import { BASE_PATH_PREFIX } from "../const.ts";
 
 export class CollectionUtils<T extends CollectionDetails> {
   constructor(private collectionDetails: T) {}
@@ -12,6 +13,10 @@ export class CollectionUtils<T extends CollectionDetails> {
   }
 
   get path() {
-    return `${this.collectionDetails.basePath}${this.collectionDetails.slug}`;
+    return `${BASE_PATH_PREFIX}${this.collectionDetails.basePath}${this.collectionDetails.slug}`;
+  }
+
+  pathForId(id: string) {
+    return `${this.path}/${id}`;
   }
 }

@@ -11,6 +11,10 @@ export class ArticleCollectionUtils<
   constructor(collection: T) {
     super(ARTICLE_COLLECTION_DETAILS[collection]);
   }
+
+  pathForTagId(tagId: string) {
+    return `${this.path}/tags/${tagId}`;
+  }
 }
 
 export class ArticleUtils {
