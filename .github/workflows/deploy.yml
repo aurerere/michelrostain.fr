@@ -35,6 +35,11 @@ jobs:
       - name: Build landing page
         run: pnpm build
 
+      - name: Debug build
+        run: |
+          git log -1 --oneline
+          find dist -type f -name "*.html" -exec sha256sum {} +
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
