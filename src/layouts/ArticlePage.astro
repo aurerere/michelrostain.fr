@@ -20,7 +20,7 @@ const { Content } = await render(entry);
     <BreadCrumb
       current={entry.data.editorial_details.title}
       previous={[
-        { url: "/articles", label: "Articles" },
+        { url: ArticleUtils.Root.path, label: "Articles" },
         {
           url: ArticleUtils.forCollection(entry.collection).path,
           label: ArticleUtils.forCollection(entry.collection).label,
@@ -31,7 +31,7 @@ const { Content } = await render(entry);
       {entry.data.editorial_details.title}
     </h1>
     <p class="muted" transition:name={`article-meta-${entry.id}`}>
-      {entry.data.editorial_details.authors.join(", ")} ·{" "}
+      {entry.data.editorial_details.authors.join(", ")} •{" "}
       {entry.data.editorial_details.publish_date.getFullYear()}
     </p>
     <hr />

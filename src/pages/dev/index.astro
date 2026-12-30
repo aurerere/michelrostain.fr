@@ -6,7 +6,7 @@ import ContentWrapper from "@components/ContentWrapper.astro";
 import ListPreview from "@components/ListPreview.astro";
 import Layout from "@layouts/Layout.astro";
 
-const [romans, essais, bio] = await Promise.all([
+const [romans, essais, intro] = await Promise.all([
   BookRepository.Roman.getFeatured(),
   BookRepository.Essai.getFeatured(),
   getEntry({
@@ -15,13 +15,16 @@ const [romans, essais, bio] = await Promise.all([
   }),
 ]);
 
-const { Content: Bio } = await render(bio);
+const { Content } = await render(intro);
 ---
 
 <Layout>
   <ContentWrapper>
+    <h1>{intro.data.title}</h1>
+    <p class="muted">Michel Rostain • Décembre 2026</p>
+    <hr />
     <div class="about" id="md">
-      <Bio />
+      <Content />
     </div>
     <hr />
     <ListPreview

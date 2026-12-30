@@ -32,7 +32,7 @@ const tags = await ArticleRepository.forCollection(collection).Tag.getAll();
   <ContentWrapper>
     <BreadCrumb
       current={ArticleUtils.forCollection(collection).label}
-      previous={[{ label: "Articles", url: "/articles" }]}
+      previous={[{ label: "Articles", url: ArticleUtils.Root.path }]}
     />
     <div class="tags">
       {tags.map((tag) => (

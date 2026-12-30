@@ -1,5 +1,4 @@
 ---
-import { Icon } from "astro-icon/components";
 import { href } from "../lib/utils.ts";
 
 interface Props {
@@ -10,21 +9,23 @@ interface Props {
 const { previous, current } = Astro.props;
 ---
 
-<div>
-  <a href={href("/")}>Michel Rostain</a> <span class="slash">/</span>{" "}
+<div class="container">
+  <a href={href("/")}>Michel Rostain</a>{" "}
   {previous.map((item) => (
-    <>
-      <a href={item.url}>{item.label}</a> <span class="slash">/</span>
-    </>
+    <div class="item">
+      <span class="slash">/</span> <a href={item.url}>{item.label}</a>
+    </div>
   ))}{" "}
-  <span class="current">{current}</span>
+  <div class="item">
+    <span class="slash">/</span> <span class="current">{current}</span>
+  </div>
 </div>
 
 <style>
-  div {
+  .container {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s8);
+    gap: var(--s4);
     margin-bottom: var(--s24);
   }
 
@@ -34,5 +35,8 @@ const { previous, current } = Astro.props;
 
   .current {
     font-weight: 600;
+  }
+
+  .item {
   }
 </style>
