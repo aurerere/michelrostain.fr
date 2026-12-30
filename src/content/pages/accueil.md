@@ -1,5 +1,5 @@
 ---
-title: Avant propos
+title: Avant proposa
 ---
 Un beau jour, ça m’a pris - après que j’eus publié « [La joie malgré](/romans/la-joie-malgre) » - je me suis mis à ranger mes archives.
 
